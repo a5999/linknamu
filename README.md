@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 링크나무
 
-## Getting Started
+내 모든 링크를 한 페이지에 모아 두고, 하나의 URL로 공유하는 서비스
 
-First, run the development server:
+## 실행
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+http://localhost:3000 에서 확인합니다.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 프로필과 링크 수정
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`src/data/profile.ts`에서 이름, 소개, 사진, 링크를 수정합니다. 사진은 `public/`에 넣습니다.
 
-## Learn More
+## 클릭 수 집계
 
-To learn more about Next.js, take a look at the following resources:
+프로젝트 루트에 `.env.local`을 만들고 MongoDB Atlas 연결 문자열을 넣습니다. (커밋 금지)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+MONGODB_URI=mongodb+srv://...
+# 선택: 기본값 linknamu
+MONGODB_DB=linknamu
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+링크 카드는 `/go/[id]`를 거쳐 이동하며, 이때 `clicks` 컬렉션의 `{ _id: 링크 id, count }`가 1 증가합니다.
+`MONGODB_URI`가 없으면 이동은 되지만 집계는 하지 않습니다.
