@@ -4,9 +4,9 @@ import LinkCard from "./LinkCard";
 export default function LinkList({ links }: { links: LinkItem[] }) {
   return (
     <ul className="flex flex-col gap-4">
-      {links.map(({ id, title }) => (
+      {links.map(({ id, title, url }) => (
         <li key={id}>
-          <LinkCard id={id} title={title} />
+          <LinkCard id={id} title={title} url={url} />
         </li>
       ))}
     </ul>

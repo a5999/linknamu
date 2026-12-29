@@ -13,14 +13,18 @@ export type Profile = {
   links: LinkItem[];
 };
 
-// TODO: 아래는 보여 주기용 더미값입니다. 소개, 사진, 링크를 실제 값으로 교체하세요.
+// TODO: 소개와 사진은 보여 주기용 더미값입니다. 실제 값으로 교체하세요.
 export const profile: Profile = {
   name: "조준오",
   bio: "만드는 것을 좋아하는 개발자입니다.",
   image: "/profile.svg",
   links: [
-    { id: "github", title: "GitHub", url: "https://example.com/github" },
-    { id: "linkedin", title: "LinkedIn", url: "https://example.com/linkedin" },
-    { id: "blog", title: "Blog", url: "https://example.com/blog" },
+    { id: "github", title: "깃허브", url: "https://github.com/a5999" },
+    {
+      id: "instagram",
+      title: "인스타",
+      url: "https://www.instagram.com/joe_youknovv?knvt=cXNwY3k5OTEyMXVn&utm_source=qr",
+    },
+    { id: "email", title: "이메일", url: "mailto:jojunoh03@naver.com" },
   ],
 };
