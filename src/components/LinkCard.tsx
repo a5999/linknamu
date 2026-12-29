@@ -15,7 +15,7 @@ export default function LinkCard({ id, title, url }: Props) {
       target={isMail ? undefined : "_blank"}
       onClick={isMail ? () => navigator.sendBeacon(`/go/${id}`) : undefined}
       rel="noopener noreferrer"
-      className="flex min-h-14 w-full items-center justify-center rounded-xl border border-zinc-200 bg-white px-5 py-4 text-center font-medium shadow-sm transition-colors hover:border-emerald-600 hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-emerald-950"
+      className="glass flex min-h-16 w-full items-center justify-center rounded-3xl px-6 py-4 text-center text-[17px] font-medium tracking-tight transition duration-300 ease-out hover:bg-(--glass-hover) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground motion-safe:hover:-translate-y-0.5"
     >
       {title}
     </a>

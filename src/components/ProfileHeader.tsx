@@ -9,13 +9,13 @@ export default function ProfileHeader({ name, bio, image }: Props) {
       <Image
         src={image}
         alt={`${name} 프로필 사진`}
-        width={192}
-        height={192}
+        width={128}
+        height={128}
         priority
-        className="size-48 rounded-full object-cover"
+        className="avatar-depth size-32 rounded-full border-4 border-(--glass-border) object-cover"
       />
-      <h1 className="mt-6 text-2xl font-bold">{name}</h1>
-      <p className="mt-2 break-keep text-zinc-600 dark:text-zinc-400">{bio}</p>
+      <h1 className="mt-7 text-[28px] leading-tight font-semibold tracking-tight">{name}</h1>
+      <p className="mt-3 text-base leading-relaxed break-keep text-muted">{bio}</p>
     </header>
   );
 }
